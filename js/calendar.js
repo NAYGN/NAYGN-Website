@@ -58,7 +58,7 @@
 
   function render() {
     const filtered = events
-      .filter((ev) => !isPastEvent(ev))
+      .filter((ev) => !ev.hideFromUpcoming && !isPastEvent(ev))
       .filter((ev) => activeTag === 'all' || ev.tag === activeTag);
 
     if (filtered.length === 0) {

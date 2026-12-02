@@ -50,6 +50,7 @@
       "description": "Come study alongside fellow members during finals week — bring your work, grab a snack, and take breaks together."
     },
     {
+      "hideFromUpcoming": true,
       "title": "Speaker Series Meeting 3: Duke Energy",
       "date": "2026-11-16",
       "time": "5:00 PM – 6:00 PM",
