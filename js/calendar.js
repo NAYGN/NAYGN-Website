@@ -12,6 +12,14 @@
     return d instanceof Date && !isNaN(d.getTime());
   }
 
+  function isPastEvent(ev) {
+    const refDate = new Date((ev.endDate || ev.date) + 'T23:59:59');
+    if (!isValidDate(refDate)) return false; // TBD/invalid dates are never "past"
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return refDate < today;
+  }
+
   fetch('data/events.json', { cache: 'no-store' })
     .then((r) => r.json())
     .then((data) => {
@@ -49,7 +57,9 @@
   };
 
   function render() {
-    const filtered = events.filter((ev) => activeTag === 'all' || ev.tag === activeTag);
+    const filtered = events
+      .filter((ev) => !isPastEvent(ev))
+      .filter((ev) => activeTag === 'all' || ev.tag === activeTag);
 
     if (filtered.length === 0) {
       list.innerHTML = '<p class="empty-msg">No events match this filter yet.</p>';
@@ -148,7 +158,10 @@
     const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     const DAY_ABBR = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
-    const firstEvent = datedEvents[0] ? new Date(datedEvents[0].date + 'T00:00:00') : new Date();
+    const upcomingDated = datedEvents.filter((ev) => !isPastEvent(ev));
+    const firstEvent = upcomingDated[0]
+      ? new Date(upcomingDated[0].date + 'T00:00:00')
+      : new Date();
     let curYear = firstEvent.getFullYear();
     let curMonth = firstEvent.getMonth();
 
